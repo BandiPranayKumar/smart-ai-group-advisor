@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart AI Group Advisor</title>
+  <meta name="description" content="AI-powered group formation, analysis, feedback, and career guidance system." />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== BACKGROUND ORBS ===== -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- ===== HERO HEADER ===== -->
+  <header class="hero-header">
+    <div class="hero-inner">
+      <div class="logo-area">
+        <div class="logo-icon">🧠</div>
+        <div>
+          <h1 class="logo-title">Smart AI Group Advisor</h1>
+          <p class="logo-sub">Powered by Smart AI · Real-time Intelligence</p>
+        </div>
+      </div>
+      <div class="hero-badges">
+        <span class="badge badge-ai">✨ AI-Powered</span>
+        <span class="badge badge-live">🔴 Live</span>
+        <span class="badge badge-stateless">⚡ Stateless Workflow</span>
+      </div>
+    </div>
+  </header>
+
+
+
+  <!-- ===== FEATURE NAVIGATION TABS ===== -->
+  <nav class="feature-nav" id="featureNav">
+    <button class="nav-tab active" data-tab="generate-groups" id="tab-generate-groups" onclick="switchTab('generate-groups')">
+      <div class="tab-step-badge">Phase 1</div>
+      <span class="tab-icon">👥</span>
+      <span class="tab-label">Group Formation</span>
+    </button>
+    <button class="nav-tab locked" data-tab="analyze-group" id="tab-analyze-group" onclick="switchTab('analyze-group')">
+      <div class="tab-step-badge">Phase 2</div>
+      <span class="tab-icon">📊</span>
+      <span class="tab-label">Group Analysis</span>
+    </button>
+    <button class="nav-tab locked" data-tab="anonymous-feedback" id="tab-anonymous-feedback" onclick="switchTab('anonymous-feedback')">
+      <div class="tab-step-badge">Phase 3</div>
+      <span class="tab-icon">🕵️</span>
+      <span class="tab-label">Anonymous Feedback</span>
+    </button>
+    <button class="nav-tab tab-star" data-tab="career-guidance" id="tab-career-guidance" onclick="switchTab('career-guidance')">
+      <div class="tab-step-badge">Standalone</div>
+      <span class="tab-icon">🎯</span>
+      <span class="tab-label">Career Guidance ⭐</span>
+    </button>
+  </nav>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content">
+
+    <!-- 1. GENERATE GROUPS -->
+    <section class="feature-section active" id="section-generate-groups">
+      <div class="section-header fade-in">
+        <div class="section-icon">👥</div>
+        <div>
+          <h2 class="section-title">AI Group Formation</h2>
+          <p class="section-desc">Create perfectly balanced student groups based on defined criteria.</p>
+        </div>
+      </div>
+      <div class="form-card animate-stagger-1">
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label for="gg-name">Project / Group Assignment Name</label>
+            <input type="text" id="gg-name" placeholder="e.g. Final Year Web Dev Project" />
+          </div>
+          <div class="form-group">
+            <label for="gg-size">Number of Members per Group</label>
+            <select id="gg-size">
+              <option value="2">2 members</option>
+              <option value="3">3 members</option>
+              <option value="4" selected>4 members</option>
+              <option value="5">5 members</option>
+              <option value="6">6 members</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="gg-desc">Context / Description</label>
+            <input type="text" id="gg-desc" placeholder="e.g. Building a full stack React application" />
+          </div>
+          <div class="form-group full-width">
+            <label for="gg-members">Members (Name & Role)</label>
+            <textarea id="gg-members" rows="6" placeholder="Example:&#10;1. Alice — Frontend Developer&#10;2. Bob — Backend Dev, MySQL&#10;3. Carol — UI/UX Designer&#10;4. David — QA Tester"></textarea>
+          </div>
+        </div>
+        <button class="btn-primary pulse-btn" id="btn-generate-groups" onclick="runFeature('generate-groups')">
+          <span class="btn-icon">🚀</span> Generate Groups
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. ANALYZE GROUP -->
+    <section class="feature-section" id="section-analyze-group">
+      <div class="dependency-banner fade-in" id="banner-analyze">
+        <span>🔄</span> Inheriting context from <strong>Group Formation</strong>... Output linked.
+      </div>
+      <div class="section-header fade-in">
+        <div class="section-icon">📊</div>
+        <div>
+          <h2 class="section-title">Group Health Analysis</h2>
+          <p class="section-desc">Get an AI-powered flowchart and deep-dive into your group's performance.</p>
+        </div>
+      </div>
+      <div class="form-card animate-stagger-1">
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label for="ag-group-name">Specific Group Name to Analyze</label>
+            <input type="text" id="ag-group-name" placeholder="e.g. Group Alpha" />
+          </div>
+          <div class="form-group full-width">
+            <label for="ag-performance">Team Performance Output (Recent work, commits, behavior)</label>
+            <textarea id="ag-performance" rows="5" placeholder="Example:&#10;Alice committed the UI design. Bob has been slow on the API. Carol missed a meeting."></textarea>
+          </div>
+        </div>
+        <button class="btn-primary" id="btn-analyze-group" onclick="runFeature('analyze-group')">
+          <span class="btn-icon">📊</span> Analyze Group Performance
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. ANONYMOUS FEEDBACK -->
+    <section class="feature-section" id="section-anonymous-feedback">
+      <div class="dependency-banner fade-in" id="banner-feedback">
+        <span>🔄</span> Inheriting context from <strong>Group Analysis</strong>... Output linked.
+      </div>
+      <div class="section-header fade-in">
+        <div class="section-icon">🕵️</div>
+        <div>
+          <h2 class="section-title">Anonymous Feedback</h2>
+          <p class="section-desc">Generate professional, constructive feedback based on the current process.</p>
+        </div>
+      </div>
+      <div class="form-card animate-stagger-1">
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label for="af-progress">How is the work going?</label>
+            <textarea id="af-progress" rows="5" placeholder="Example: The project is severely delayed because the backend isn't ready. Frontend is waiting."></textarea>
+          </div>
+        </div>
+        <button class="btn-primary" id="btn-anonymous-feedback" onclick="runFeature('anonymous-feedback')">
+          <span class="btn-icon">✨</span> Generate Feedback
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. CAREER GUIDANCE ⭐ -->
+    <section class="feature-section" id="section-career-guidance">
+      <div class="star-feature-banner fade-in">
+        <span>⭐</span> STANDALONE AI TOOL
+        <span>⭐</span>
+      </div>
+      <div class="section-header fade-in">
+        <div class="section-icon">🎯</div>
+        <div>
+          <h2 class="section-title">AI Career Guidance</h2>
+          <p class="section-desc">Get a personalized, step-by-step career roadmap to reach your dream role.</p>
+        </div>
+      </div>
+      <div class="form-card animate-stagger-1">
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label for="cg-goal">What do you want to become?</label>
+            <input type="text" id="cg-goal" placeholder="e.g. Senior Machine Learning Engineer, Tech Lead..." />
+          </div>
+          <div class="form-group full-width">
+            <label for="cg-role">Current Role / Status</label>
+            <input type="text" id="cg-role" placeholder="e.g. 2nd Year Computer Science Student, Junior Dev..." />
+          </div>
+          <div class="form-group full-width">
+            <label for="cg-skills">Current Skills</label>
+            <textarea id="cg-skills" rows="4" placeholder="e.g. Python, basics of Data Structures, some React..."></textarea>
+          </div>
+        </div>
+        <button class="btn-primary btn-star" id="btn-career-guidance" onclick="runFeature('career-guidance')">
+          <span class="btn-icon">🎯</span> Generate Career Roadmap
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== OUTPUT SECTION ===== -->
+    <section class="output-section" id="outputSection" style="display:none;">
+      <div class="output-header">
+        <div class="output-title-row">
+          <h2 class="output-title" id="outputTitle">🧠 AI Response</h2>
+          <div class="output-actions">
+            <button class="btn-copy" id="btnCopy" onclick="copyOutput()">📋 Copy</button>
+            <button class="btn-close" onclick="closeOutput()">✕ Close</button>
+          </div>
+        </div>
+        <div class="output-meta" id="outputMeta"></div>
+        
+        <!-- NEXT STEP WORKFLOW BANNER -->
+        <div class="next-step-container" id="nextStepContainer" style="display:none;">
+          <button class="btn-next-step" id="btnNextStep" onclick="goToNextStep()">
+            Proceed to <span id="nextStepLabel">Next Step</span> <span>➔</span>
+          </button>
+        </div>
+        
+      </div>
+      <div class="output-body" id="outputBody"></div>
+    </section>
+
+    <!-- ===== LOADING OVERLAY ===== -->
+    <div class="loading-overlay" id="loadingOverlay" style="display:none;">
+      <div class="loading-card">
+        <div class="loading-brain">🧠</div>
+        <div class="loading-text">Smart AI is thinking...</div>
+        <div class="loading-dots">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="loading-sub" id="loadingFeature">Generating AI response</div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <p>🧠 Smart AI Group Advisor · Real-time Intelligent Workflows</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
